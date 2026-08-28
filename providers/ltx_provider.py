@@ -29,7 +29,7 @@ ANYFLOW_MODEL = os.environ.get(
     "nvidia/AnyFlow-FAR-Wan2.1-1.3B-Diffusers",
 )
 
-ANYFLOW_FPS = 16
+ANYFLOW_FPS = 24
 
 # Canonical released AnyFlow-FAR configuration.
 ANYFLOW_OUTPUT_FRAMES = 81
