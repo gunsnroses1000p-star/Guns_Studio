@@ -487,7 +487,7 @@ def extend_video(
             ANYFLOW_CONTEXT_FRAMES:
         ]
 
-        if not new_frames:
+        if len(new_frames) == 0:
             raise RuntimeError(
                 "No new frames remained after "
                 "removing the conditioning overlap."
