@@ -18,6 +18,7 @@ import torch
 
 from diffusers import AnyFlowFARPipeline
 from diffusers.utils import export_to_video, load_video
+from PIL import Image
 
 
 # ============================================================
@@ -116,6 +117,28 @@ def _get_pipeline():
 
 
 # ============================================================
+# HELPER: ENSURE FRAME IS PIL IMAGE
+# ============================================================
+
+def _ensure_pil_image(frame):
+    """
+    Convert frame to PIL Image if needed.
+    Handles numpy arrays and PIL Images.
+    """
+    if isinstance(frame, Image.Image):
+        return frame
+    
+    if isinstance(frame, np.ndarray):
+        # If array is float [0, 1], convert to uint8 [0, 255]
+        if frame.dtype == np.float32 or frame.dtype == np.float64:
+            frame = (frame * 255).astype(np.uint8)
+        return Image.fromarray(frame)
+    
+    # Fallback: try to create Image from whatever it is
+    return Image.fromarray(frame)
+
+
+# ============================================================
 # PREPARE VIDEO CONTEXT
 # ============================================================
 
@@ -141,6 +164,8 @@ def _prepare_context(source_video):
     frames = []
 
     for frame in context_frames:
+
+        frame = _ensure_pil_image(frame)
 
         frame = frame.resize(
             (
@@ -382,6 +407,8 @@ def extend_video(
 
         for frame in context_frames:
 
+            frame = _ensure_pil_image(frame)
+
             frame = frame.resize(
                 (
                     ANYFLOW_WIDTH,
@@ -585,6 +612,8 @@ def extend_video(
     final_frames = []
 
     for frame in current_video:
+
+        frame = _ensure_pil_image(frame)
 
         frame = frame.resize(
             (
